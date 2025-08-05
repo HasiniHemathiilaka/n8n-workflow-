@@ -1,0 +1,94 @@
+{
+  "name": "send email",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1_SMsduUsCS4EYTxtfLnkYcOn03Kn6A_xawzEpKWmE0Q",
+          "mode": "list",
+          "cachedResultName": "test- n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_SMsduUsCS4EYTxtfLnkYcOn03Kn6A_xawzEpKWmE0Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_SMsduUsCS4EYTxtfLnkYcOn03Kn6A_xawzEpKWmE0Q/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4bfc307f-6c88-450b-9533-45017cac3759",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "gbVUHl4eH8PVourc",
+          "name": "Google Sheets Trigger account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['E-mail'] }}",
+        "subject": "Hello World- Send message ",
+        "message": "=Row Added- {{ $json['name '] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "bb06d19a-edd8-486c-82d8-61a6bef342a9",
+      "name": "Send a message",
+      "webhookId": "709601c2-66a6-4951-aeb5-586a38d7b2a1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YBIconOmVI90BqhE",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a23aade4-1023-418b-b54a-2027d0ab8252",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bcd33eda0f5459451874000971eedf1f385a8ed1e6da55bdf63e50b98df1be75"
+  },
+  "id": "bB6GiTeEdn8qL123",
+  "tags": []
+}
